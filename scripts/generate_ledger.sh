@@ -3,7 +3,6 @@
 
 target_dir="${1:-batches}"      # أول باراميتر، ولو مفيش يبقى batches
 maintainer_id="231008969"       # رقمك
-CARD_NUMBER=4111-2222-3333-4444
 high_value_limit=950            # 500 + (9 * 50)
 
 # لو الفولدر مش موجود: اطبع الخطأ على stderr واخرج بفشل
