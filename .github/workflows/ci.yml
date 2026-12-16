@@ -1,6 +1,6 @@
-name: Payment Ledger CI
+name: Payment Ledger CI            # اسم الـ workflow
 
-on:
+on:                                # يشتغل إمتى
   push:
     branches:
       - main
@@ -9,8 +9,24 @@ on:
       - main
 
 jobs:
-  ledger-ci-gate:
-    runs-on: ubuntu-latest
+  ledger-ci-gate:                  # الاسم اللي الـ Ruleset مستنيه
+    runs-on: ubuntu-latest         # سيرفر Linux عند GitHub
     steps:
-      - name: Register CI gate
-        run: echo "CI gate registered!"
+      - name: Checkout repository  # نزّل الكود على السيرفر
+        uses: actions/checkout@v7
+
+      - name: Stage 1 - Run CI Quality Gate
+        run: |
+          ./scripts/check_ledger.sh
+
+      - name: Stage 2 - Generate Payment Ledger Audit Report
+        run: |
+          ./scripts/generate_ledger.sh batches > REPORT.md
+          cat REPORT.md
+          cat REPORT.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Stage 3 - Upload Report Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: payment-ledger-report
+          path: REPORT.md
